@@ -1,0 +1,45 @@
+<div class="flex h-screen justify-content-center align-items-center">
+  <div class="w-23rem">
+    <div class="flex flex-column mb-3">
+      <label for="email" class="mb-2">Email</label>
+      <input
+        pInputText
+        type="email"
+        id="email"
+        name="email"
+        placeholder="admin@karya.com"
+        required
+        [(ngModel)]="email"
+      />
+      @if (!email && isFormSubmitted) {
+      <p class="text-red-500 mt-1">Email is required.</p>
+      }
+    </div>
+
+    <div class="flex flex-column mb-4">
+      <label for="password" class="mb-2">Password</label>
+      <input
+        pInputText
+        type="password"
+        id="password"
+        name="password"
+        placeholder="********"
+        required
+        [(ngModel)]="password"
+        (keyup.enter)="loginWithEmailPassword()"
+      />
+      @if (!password && isFormSubmitted) {
+      <p class="text-red-500 mt-1">Password is required.</p>
+      }
+    </div>
+
+    <button
+      pButton
+      type="submit"
+      label="Login"
+      class="mb-4 w-full"
+      [loading]="isEmailLoginLoading"
+      (click)="loginWithEmailPassword()"
+    ></button>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+.segment-container {
+  display: flex;
+  align-items: center;
+}
+// .wrapper {
+//   overflow-x: auto;
+//   width: 100%;
+// }
+.segment-row {
+  display: flex;
+  background-color: #f3f3f3;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.segment-col {
+  padding: 8px 24px;
+  // background-color: white;
+  color: var(--primary-400);
+  border-radius: 8px;
+  transition: all 0.2s;
+  min-width: max-content;
+}
+.segment-col:hover {
+  // color: #495057;
+  background: #e9ecef;
+  cursor: pointer;
+}
+.segment-col.selected {
+  color: white;
+  background-color: var(--primary-500);
+}
+
+// #segmentWrapper::-webkit-scrollbar {
+//   width: 0;
+//   height: 0;
+// }
+
+// /// Track
+// #segmentWrapper::-webkit-scrollbar-track {
+//   background: #f1f1f100;
+// }
+
+// /// Handle
+// #segmentWrapper::-webkit-scrollbar-thumb {
+//   background: #d3d3d300;
+//   border-radius: 4px;
+// }
+
+// /// Handle on hover
+// #segmentWrapper::-webkit-scrollbar-thumb:hover {
+//   background: #bbbbbb00;
+// }
+
+// .segment-scroll-navigation {
+//   color: var(--primary-200);
+//   font-size: 16px;
+//   cursor: pointer;
+//   margin-right: 16px;
+// }

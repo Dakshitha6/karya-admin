@@ -1,0 +1,39 @@
+<div class="card flex justify-content-center max-w-27rem">
+  <p-card header="Basic Info" class="w-full">
+    <div class="mb-4">
+      <p-avatar
+        [image]="userDetails?.profilePictureUrl ?? undefined"
+        [label]="userDetails?.profilePictureUrl ? undefined : avatarText"
+        size="large"
+        shape="circle"
+        [style]="{ 'background-color': '#dee9fc', color: '#1a2551' }"
+      ></p-avatar>
+    </div>
+    <div class="flex flex-column gap-2 mb-3">
+      <h5>Username</h5>
+      @if(linkUser){
+      <a (click)="goToUserDetails()" class="cursor-pointer hover:underline">{{
+        userDetails?.username ?? "N/A"
+      }}</a>
+      }@else {
+      <p>{{ userDetails?.username ?? "N/A" }}</p>
+      }
+    </div>
+    <div class="flex flex-column gap-2 mb-3">
+      <h5>Email</h5>
+      <p>{{ userDetails?.primaryEmail ?? "N/A" }}</p>
+    </div>
+    <div class="flex flex-column gap-2 mb-3">
+      <h5>Mobile</h5>
+      <p>{{ userDetails?.primaryMobile ?? "N/A" }}</p>
+    </div>
+    <div class="flex flex-column gap-2 mb-3">
+      <h5>Profession</h5>
+      <p>{{ userDetails?.profession ?? "N/A" }}</p>
+    </div>
+    <div class="flex flex-column gap-2 mb-3">
+      <h5>Create Date</h5>
+      <p>{{ userDetails?.metadata?.at | date : "dd/MM/yyyy" }}</p>
+    </div>
+  </p-card>
+</div>

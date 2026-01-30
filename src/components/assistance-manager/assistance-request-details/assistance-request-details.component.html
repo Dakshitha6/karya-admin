@@ -1,0 +1,110 @@
+@if(isPageLoading){
+<div
+  class="flex flex-column h-full w-full justify-content-center align-items-center p-3"
+>
+  <p-progressSpinner
+    ariaLabel="loading"
+    styleClass="w-3rem h-3rem mt-3"
+    strokeWidth="4"
+  />
+</div>
+}@else{ @if (isUserNotFound) {
+<div
+  class="flex flex-column h-full w-full justify-content-center align-items-center p-3"
+>
+  <img
+    src="illustrations/no_user.svg"
+    alt="No user found"
+    style="max-width: 180px; width: 100%; min-width: none; height: auto"
+  />
+  <p class="my-5 text-center">
+    Oops! the user you are looking for is not found.
+  </p>
+  <p-button label="View all users" routerLink="/users"></p-button>
+</div>
+}@else {
+<div class="page-header">
+  <div class="flex align-items-center gap-2">
+    <i class="pi pi-arrow-left mr-3 cursor-pointer" (click)="goBack()"></i>
+    <h2>Assistance Request Details</h2>
+    <p-tag
+      [value]="
+        assistanceDetails?.progressStatus ?? 'open'
+          | assistance : 'progressStatus'
+      "
+      [severity]="
+        getStatusSeverity(assistanceDetails?.progressStatus ?? 'open')
+      "
+      class="ml-auto"
+    />
+  </div>
+</div>
+<div class="page-body">
+  <div class="grid">
+    <div class="col">
+      <form [formGroup]="assistanceForm" (ngSubmit)="submitForm()">
+        <div class="flex flex-column gap-2 mb-4">
+          <label for="stage">Stage</label>
+          <p-dropdown
+            [options]="stages"
+            optionLabel="name"
+            class="w-13rem"
+            formControlName="stage"
+          />
+        </div>
+        <div style="max-width: 45rem">
+          <div class="flex flex-column gap-2 mb-4">
+            <label for="attempt1Comment">Attempt 1 Comment</label>
+            <input
+              pInputText
+              type="text"
+              id="attempt1Comment"
+              formControlName="attempt1Comment"
+            />
+          </div>
+          <div class="flex flex-column gap-2 mb-4">
+            <label for="attempt2Comment">Attempt 2 Comment</label>
+            <input
+              pInputText
+              type="text"
+              id="attempt2Comment"
+              formControlName="attempt2Comment"
+            />
+          </div>
+          <div class="flex flex-column gap-2 mb-4">
+            <label for="attempt3Comment">Attempt 3 Comment</label>
+            <input
+              pInputText
+              type="text"
+              id="attempt3Comment"
+              formControlName="attempt3Comment"
+            />
+          </div>
+          <div class="flex flex-column gap-2 mb-4">
+            <label for="notes">Notes:</label>
+            <p-editor
+              id="notes"
+              formControlName="notes"
+              [style]="{ height: '320px' }"
+            />
+          </div>
+          <button
+            pButton
+            pRipple
+            label="Update"
+            type="submit"
+            [disabled]="assistanceForm.invalid"
+            [loading]="isUpdateButtonLoading"
+          ></button>
+        </div>
+      </form>
+    </div>
+    <div class="col-fixed" style="max-width: 350px; width: 100%">
+      <user-basic-info
+        [userDetails]="userDetails"
+        [linkUser]="true"
+      ></user-basic-info>
+    </div>
+  </div>
+</div>
+} }

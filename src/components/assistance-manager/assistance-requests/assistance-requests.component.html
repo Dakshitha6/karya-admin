@@ -1,0 +1,178 @@
+<p-confirmDialog />
+<div class="page-header">
+  <h2>Assistance Requests</h2>
+</div>
+<div class="page-body">
+  <div class="flex justify-content-between align-items-center mb-3">
+    <app-segment
+      [items]="statusOptionList"
+      [currentItem]="selectedStatus"
+      (onIndexChange)="onChangeStatus($event)"
+    ></app-segment>
+    <!-- <div class="flex gap-2">
+      <p-iconField iconPosition="left">
+        <p-inputIcon styleClass="pi pi-search" />
+        <input type="text" pInputText placeholder="Search" />
+      </p-iconField>
+      <p-button
+        [icon]="showFilter ? 'pi pi-filter-slash' : 'pi pi-filter'"
+        [outlined]="true"
+        severity="info"
+        (onClick)="showFilter = !showFilter"
+      />
+    </div> -->
+  </div>
+
+  <div class="flex gap-4">
+    <div class="w-full">
+      <p-table
+        id="assistance-list"
+        [value]="assistanceList"
+        [tableStyle]="{ 'min-width': 'max-content' }"
+        [scrollable]="true"
+        [scrollHeight]="tableScrollHeight + 'px'"
+        showLoader="false"
+        paginator="false"
+        selectionMode="single"
+        [rows]="tablePaginationCount"
+        [totalRecords]="totalAvailableAssistance"
+        [loading]="isTableLoading"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th pFrozenColumn>User name</th>
+            <th>Mobile number</th>
+            <th>Email</th>
+            <th>Requested date</th>
+            <th>Stage</th>
+            @if(selectedStatus == 'open'){
+            <th>Action</th>
+            }
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-request>
+          <tr>
+            <td
+              pFrozenColumn
+              class="cursor-pointer"
+              (click)="onClickUserRow(request._id)"
+            >
+              {{ request?.metadataCreate?.by | user : "username" | async }}
+            </td>
+            <td class="cursor-pointer" (click)="onClickUserRow(request._id)">
+              {{ request?.metadataCreate?.by | user : "mobile" | async }}
+            </td>
+            <td class="cursor-pointer" (click)="onClickUserRow(request._id)">
+              {{ request?.metadataCreate?.by | user : "email" | async }}
+            </td>
+            <td class="cursor-pointer" (click)="onClickUserRow(request._id)">
+              {{ request?.metadataCreate?.at | date : "dd/MM/yyyy" }}
+            </td>
+            <td
+              class="cursor-pointer"
+              [ngClass]="{ 'dynamic-padding': selectedStatus != 'open' }"
+              (click)="onClickUserRow(request._id)"
+            >
+              <p-tag
+                [value]="request?.stage | assistance : 'stage'"
+                [severity]="getSeverity(request?.stage)"
+              />
+            </td>
+            @if(selectedStatus == 'open'){
+            <td>
+              <div class="flex gap-2">
+                <p-button
+                  icon="pi pi-check"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="success"
+                  size="small"
+                  pTooltip="Mark assistance as Completed"
+                  tooltipPosition="top"
+                  placeholder="Top"
+                  (onClick)="completeAssistance(request, $event)"
+                />
+                <p-button
+                  icon="pi pi-times"
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  size="small"
+                  pTooltip="Mark assistance as Cancelled"
+                  tooltipPosition="top"
+                  placeholder="Top"
+                  (onClick)="cancelAssistance(request, $event)"
+                />
+              </div>
+            </td>
+            }
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="loadingbody">
+          <tr *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]">
+            <td style="padding: 14px 1rem"><p-skeleton /></td>
+            <td style="padding: 14px 1rem"><p-skeleton /></td>
+            <td style="padding: 14px 1rem"><p-skeleton /></td>
+            <td style="padding: 14px 1rem"><p-skeleton /></td>
+            <td style="padding: 14px 1rem"><p-skeleton /></td>
+            <td style="padding: 14px 1rem"><p-skeleton /></td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 60px 0">
+              <img
+                src="illustrations/no_data.svg"
+                alt="Empty table"
+                height="100"
+                width="100"
+              />
+              <p class="semi-bold mt-1">No Assistance Request</p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <p-paginator
+        (onPageChange)="onPageChange($event)"
+        [rows]="tablePaginationCount"
+        [first]="tablePaginationFirst"
+        [totalRecords]="totalAvailableAssistance"
+        alwaysShow="false"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
+      />
+    </div>
+    @if(showFilter){
+    <div style="max-width: 350px; width: 100%">
+      <p-card header="Filter" class="w-full">
+        <div class="flex flex-column gap-2 mb-3">
+          <h5>Users</h5>
+          <p-multiSelect
+            [options]="usersList"
+            [(ngModel)]="selectedUsers"
+            optionLabel="name"
+            placeholder="Select Users"
+          />
+        </div>
+        <div class="flex flex-column gap-2 mb-3">
+          <h5>Stage</h5>
+          <p-multiSelect
+            [options]="stagesList"
+            [(ngModel)]="selectedStage"
+            optionLabel="name"
+            placeholder="Select Users"
+          />
+        </div>
+        <div class="flex flex-column gap-2 mb-3">
+          <h5>Requested on</h5>
+          <p-calendar
+            [(ngModel)]="requestedDateRange"
+            selectionMode="range"
+            [readonlyInput]="true"
+          />
+        </div>
+      </p-card>
+    </div>
+    }
+  </div>
+</div>

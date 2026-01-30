@@ -1,0 +1,491 @@
+@if(isPageLoading){
+<div
+  class="flex flex-column h-full w-full justify-content-center align-items-center p-3"
+>
+  <p-progressSpinner
+    ariaLabel="loading"
+    styleClass="w-3rem h-3rem mt-3"
+    strokeWidth="4"
+  />
+</div>
+}@else{ @if (isUserNotFound) {
+<div
+  class="flex flex-column h-full w-full justify-content-center align-items-center p-3"
+>
+  <img
+    src="illustrations/no_user.svg"
+    alt="No user found"
+    style="max-width: 180px; width: 100%; min-width: none; height: auto"
+  />
+  <p class="my-5 text-center">
+    Oops! the user you are looking for is not found.
+  </p>
+  <p-button label="View all users" routerLink="/users"></p-button>
+</div>
+}@else {
+<div class="page-header">
+  <div class="flex align-items-center gap-2">
+    <i class="pi pi-arrow-left mr-3 cursor-pointer" (click)="goBack()"></i>
+    <h2>{{ userDetails?.username }}</h2>
+    <!-- @if(user.isPro){
+    <p-tag severity="warning" value="Pro" />
+    }@else {
+    <p-tag severity="info" value="Free" />
+    } -->
+  </div>
+</div>
+<div class="page-body">
+  <div class="grid">
+    <div class="col">
+      <p-tabView>
+        <p-tabPanel header="Details">
+          <p-accordion [multiple]="true">
+            <p-accordionTab header="Personal Information" [selected]="true">
+              <div style="max-width: 45rem">
+                <ng-container *ngTemplateOutlet="personalInfoSection">
+                </ng-container>
+              </div>
+            </p-accordionTab>
+            <p-accordionTab header="Professional Summary">
+              <div style="max-width: 45rem">
+                <ng-container *ngTemplateOutlet="professionalSummarySection">
+                </ng-container>
+              </div>
+            </p-accordionTab>
+            <p-accordionTab header="Work Experience (Optional)">
+              <div style="max-width: 45rem">
+                <ng-container *ngTemplateOutlet="workExperiencesSection">
+                </ng-container>
+              </div>
+            </p-accordionTab>
+            <p-accordionTab header="Education">
+              <div style="max-width: 45rem">
+                <ng-container *ngTemplateOutlet="educationsSection">
+                </ng-container>
+              </div>
+            </p-accordionTab>
+            <p-accordionTab header="Skills & Certifications">
+              <div style="max-width: 45rem">
+                <ng-container
+                  *ngTemplateOutlet="skillsAndCertificationsSection"
+                >
+                </ng-container>
+              </div>
+            </p-accordionTab>
+          </p-accordion>
+        </p-tabPanel>
+        <p-tabPanel header="Assistance">
+          <div
+            class="flex flex-column justify-content-center align-items-center"
+          >
+            <img
+              src="illustrations/coming_soon.svg"
+              alt="No user found"
+              style="
+                max-width: 180px;
+                width: 100%;
+                min-width: none;
+                height: auto;
+                margin-top: 15%;
+              "
+            />
+            <p class="my-5 text-center">Good Things Take Time. Stay tuned.</p>
+          </div>
+        </p-tabPanel>
+        <p-tabPanel header="Transactions">
+          <div
+            class="flex flex-column justify-content-center align-items-center"
+          >
+            <img
+              src="illustrations/coming_soon.svg"
+              alt="No user found"
+              style="
+                max-width: 180px;
+                width: 100%;
+                min-width: none;
+                height: auto;
+                margin-top: 15%;
+              "
+            />
+            <p class="my-5 text-center">Good Things Take Time. Stay tuned.</p>
+          </div>
+        </p-tabPanel>
+      </p-tabView>
+    </div>
+    <div class="col-fixed" style="max-width: 350px; width: 100%">
+      <user-basic-info [userDetails]="userDetails"></user-basic-info>
+    </div>
+  </div>
+</div>
+} }
+
+<ng-template #personalInfoSection>
+  <p class="mx-0 mt-0 mb-3 font-medium">
+    Enter your personal details this information will appear at the top of your
+    resume
+  </p>
+
+  <form [formGroup]="personalInfoForm" (ngSubmit)="submitPersonalInfoForm()">
+    <div class="flex flex-column gap-2 mb-3">
+      <label for="name">Name</label>
+      <input pInputText id="name" formControlName="name" type="text" readonly />
+    </div>
+    <div class="flex flex-column gap-2 mb-3">
+      <label for="email">Email</label>
+      <input
+        pInputText
+        id="email"
+        formControlName="email"
+        type="text"
+        readonly
+      />
+    </div>
+    <div class="flex flex-column gap-2 mb-3">
+      <label for="mobile">Mobile</label>
+      <input
+        pInputText
+        id="mobile"
+        formControlName="mobile"
+        type="text"
+        readonly
+      />
+    </div>
+    <div class="flex flex-column gap-2 mb-3">
+      <label for="portfolioUrl">Portfolio Url</label>
+      <input
+        pInputText
+        id="portfolioUrl"
+        formControlName="portfolioUrl"
+        type="text"
+        readonly
+      />
+    </div>
+    <div class="flex flex-column gap-2 mb-4">
+      <label for="linkedinUrl">LinkedIn Url</label>
+      <input
+        pInputText
+        id="linkedinUrl"
+        formControlName="linkedinUrl"
+        type="text"
+        readonly
+      />
+    </div>
+    <!-- <div class="flex gap-2">
+      <button pButton pRipple label="Save" type="submit"></button>
+      <button
+        pButton
+        pRipple
+        label="Cancel"
+        type="button"
+        severity="secondary"
+      ></button>
+    </div> -->
+  </form>
+</ng-template>
+
+<ng-template #professionalSummarySection>
+  <p class="mx-0 mt-0 mb-3 font-medium">
+    Craft a short summary that highlights your key skills and experience
+  </p>
+
+  <div class="flex flex-column gap-2 mb-3">
+    <label for="profileSummary">Profile Summary</label>
+    <textarea
+      rows="5"
+      pInputTextarea
+      id="profileSummary"
+      [formControl]="profileSummaryControl"
+      readonly
+    >
+    </textarea>
+  </div>
+  <!-- <div class="flex gap-2">
+    <button
+      pButton
+      pRipple
+      label="Save"
+      type="button"
+      (click)="submitProfileSummaryControl()"
+    ></button>
+    <button
+      pButton
+      pRipple
+      label="Cancel"
+      type="button"
+      severity="secondary"
+    ></button>
+  </div> -->
+</ng-template>
+
+<ng-template #workExperiencesSection>
+  <p class="mx-0 mt-0 mb-3 font-medium">
+    List your recent work experience and showcase your accomplishments
+  </p>
+
+  <form
+    [formGroup]="workExperienceForm"
+    (ngSubmit)="submitWorkExperienceForm()"
+  >
+    <div formArrayName="workExperience" class="mb-4">
+      @for (group of getWorkExperienceFormArray.controls; track group;let i =
+      $index) {
+      <div class="flex w-full gap-2 align-items-center mb-2">
+        <div class="w-full">
+          <p-divider />
+        </div>
+        <span>({{ i + 1 }})</span>
+        <div class="w-full">
+          <p-divider />
+        </div>
+      </div>
+      <div [formGroupName]="i">
+        <div class="flex flex-column gap-2 mb-3">
+          <label for="companyName">Company Name</label>
+          <input
+            pInputText
+            type="text"
+            id="companyName"
+            formControlName="companyName"
+            readonly
+          />
+        </div>
+        <div class="flex flex-column gap-2 mb-3">
+          <label for="jobTitle">Job Title</label>
+          <input
+            pInputText
+            type="text"
+            id="jobTitle"
+            formControlName="jobTitle"
+            readonly
+          />
+        </div>
+        <div class="flex flex-column gap-2 mb-3">
+          <label for="responsibilities">Responsibilities</label>
+          <input
+            pInputText
+            type="text"
+            id="responsibilities"
+            formControlName="responsibilities"
+            readonly
+          />
+        </div>
+        <div class="flex gap-3 mb-3">
+          <div class="flex flex-column gap-2 w-full">
+            <label for="startDate">Start Date</label>
+            <p-calendar
+              id="startDate"
+              formControlName="startDate"
+              dateFormat="dd/mm/yy"
+              [readonlyInput]="true"
+              [showOnFocus]="false"
+            />
+          </div>
+          <div class="flex flex-column gap-2 w-full">
+            <label for="endDate">End Date</label>
+            <p-calendar
+              id="endDate"
+              formControlName="endDate"
+              dateFormat="dd/mm/yy"
+              [readonlyInput]="true"
+              [showOnFocus]="false"
+            />
+            <div class="flex gap-2">
+              <p-checkbox
+                formControlName="isCurrentlyWorking"
+                value="isCurrentlyWorking"
+                [binary]="true"
+                readonly
+              />
+              <label for="isCurrentlyWorking">Currently working</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    <!-- <div class="flex gap-2">
+      <button pButton pRipple label="Save" type="submit"></button>
+      <button
+        pButton
+        pRipple
+        label="Cancel"
+        type="button"
+        severity="secondary"
+      ></button>
+    </div> -->
+  </form>
+</ng-template>
+
+<ng-template #educationsSection>
+  <p class="mx-0 mt-0 mb-3 font-medium">
+    Enter your educational background and any relevant academic achievements
+  </p>
+
+  <form [formGroup]="educationForm" (ngSubmit)="submitEducationForm()">
+    <div formArrayName="education" class="mb-4">
+      @for (group of getEducationFormArray.controls; track group;let i =$index;)
+      {
+      <div class="flex w-full gap-2 align-items-center mb-2">
+        <div class="w-full">
+          <p-divider />
+        </div>
+        <span>({{ i + 1 }})</span>
+        <div class="w-full">
+          <p-divider />
+        </div>
+      </div>
+      <form [formGroupName]="i">
+        <div class="flex flex-column gap-2 mb-3">
+          <label for="university">College/University</label>
+          <input
+            pInputText
+            type="text"
+            id="university"
+            formControlName="university"
+            readonly
+          />
+        </div>
+        <div class="flex flex-column gap-2 mb-3">
+          <label for="degree">Degree</label>
+          <input pInputText type="text" id="degree" formControlName="degree" />
+        </div>
+        <div class="flex flex-column gap-2 mb-3">
+          <label for="fieldOfStudy">Field of study</label>
+          <input
+            pInputText
+            type="text"
+            id="fieldOfStudy"
+            formControlName="fieldOfStudy"
+            readonly
+          />
+        </div>
+        <div class="flex flex-column gap-2 mb-3">
+          <label for="cgpa">CGPA</label>
+          <input
+            pInputText
+            type="text"
+            id="cgpa"
+            formControlName="cgpa"
+            readonly
+          />
+        </div>
+        <div class="flex gap-3 mb-3">
+          <div class="flex flex-column gap-2 w-full">
+            <label for="startDate">Start Date</label>
+            <p-calendar
+              id="startDate"
+              formControlName="startDate"
+              dateFormat="dd/mm/yy"
+              [readonlyInput]="true"
+              [showOnFocus]="false"
+            />
+          </div>
+          <div class="flex flex-column gap-2 w-full">
+            <label for="endDate">End Date</label>
+            <p-calendar
+              id="endDate"
+              formControlName="endDate"
+              dateFormat="dd/mm/yy"
+              [readonlyInput]="true"
+              [showOnFocus]="false"
+            />
+            <div class="flex gap-2">
+              <p-checkbox
+                formControlName="isCurrentlyStudying"
+                value="isCurrentlyStudying"
+                [binary]="true"
+                readonly
+              />
+              <label for="isCurrentlyStudying">Currently studying</label>
+            </div>
+          </div>
+        </div>
+      </form>
+      }
+    </div>
+    <!-- <div class="flex gap-2">
+      <button pButton pRipple label="Save" type="submit"></button>
+      <button
+        pButton
+        pRipple
+        label="Cancel"
+        type="button"
+        severity="secondary"
+      ></button>
+    </div> -->
+  </form>
+</ng-template>
+
+<ng-template #skillsAndCertificationsSection>
+  <p class="mx-0 mt-0 mb-3 font-medium">
+    Highlight the key skills and certifications that set you apart
+  </p>
+
+  <form
+    [formGroup]="skillsAndCertificationForm"
+    (ngSubmit)="submitSkillsAndCertificationForm()"
+  >
+    <div class="flex flex-column gap-2 mb-3">
+      <label for="skills">Skills</label>
+      <p-multiSelect
+        [options]="skillsSet"
+        formControlName="skills"
+        id="skills"
+        [selectionLimit]="6"
+        display="chip"
+        [maxSelectedLabels]="5"
+        readonly
+      />
+      <!-- [showClear]="true" -->
+    </div>
+
+    <div formArrayName="certification">
+      @for (group of getCertificationFormArray.controls; track group;let i =
+      $index) {
+      <div class="flex w-full gap-2 align-items-center mb-2">
+        <div class="w-full">
+          <p-divider />
+        </div>
+        <span>({{ i + 1 }})</span>
+        <div class="w-full">
+          <p-divider />
+        </div>
+      </div>
+
+      <div [formGroupName]="i">
+        <div class="flex flex-column gap-2 mb-3">
+          <label for="name">Certificate name</label>
+          <input
+            pInputText
+            type="text"
+            id="name"
+            formControlName="name"
+            readonly
+          />
+        </div>
+        <div class="flex flex-column gap-2 mb-3">
+          <label for="startDate">Issued Date</label>
+          <p-calendar
+            id="issuedDate"
+            formControlName="issuedDate"
+            dateFormat="dd/mm/yy"
+            [readonlyInput]="true"
+            [showOnFocus]="false"
+          />
+        </div>
+      </div>
+      }
+    </div>
+
+    <!-- <div class="flex gap-2">
+      <button pButton pRipple label="Save" type="submit"></button>
+      <button
+        pButton
+        pRipple
+        label="Cancel"
+        type="button"
+        severity="secondary"
+      ></button>
+    </div> -->
+  </form>
+</ng-template>

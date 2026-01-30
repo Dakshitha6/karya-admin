@@ -1,0 +1,27 @@
+<div class="segment-container">
+  <!-- @if(isSegmentScrollable){
+
+  <div (click)="onClickScrollLeft()" class="segment-scroll-navigation">
+    <i class="pi pi-chevron-left"></i>
+  </div>
+  } -->
+  <div #segmentWrapper id="segmentWrapper" class="wrapper">
+    <div class="segment-row">
+      @for (item of items; track $index) {
+      <div
+        class="segment-col"
+        [ngClass]="{ selected: item.code === currentItem }"
+        (click)="onClickSegmentItem(item.code)"
+      >
+        <p>{{ item.name }}</p>
+      </div>
+      }
+    </div>
+  </div>
+  <!-- @if(isSegmentScrollable){
+
+  <div (click)="onClickScrollRight()" class="segment-scroll-navigation">
+    <i class="pi pi-chevron-right"></i>
+  </div>
+  } -->
+</div>

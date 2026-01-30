@@ -1,0 +1,106 @@
+<div class="page-header">
+  <h2>Users</h2>
+  <h3 class="text-gray-500">Total Users: {{ totalUsers }}</h3>
+</div>
+<div class="page-body">
+  <div class="flex gap-3">
+    <div class="max-w-18rem mb-3">
+      <p-iconField iconPosition="left">
+        <p-inputIcon styleClass="pi pi-search" />
+        <input
+          type="text"
+          pInputText
+          placeholder="Search"
+          [(ngModel)]="searchKey"
+          (ngModelChange)="onSearch()"
+        />
+      </p-iconField>
+    </div>
+    <p-dropdown
+      [options]="userFilterTypes"
+      [(ngModel)]="selectedUserType"
+      (ngModelChange)="onFilterByUserType()"
+      optionLabel="name"
+      placeholder="Filter by user type"
+    />
+  </div>
+  <p-table
+    [value]="usersList"
+    [tableStyle]="{ 'min-width': 'max-content' }"
+    [scrollable]="true"
+    [scrollHeight]="tableScrollHeight + 'px'"
+    paginator="false"
+    [rows]="tablePaginationCount"
+    [totalRecords]="totalMatchingUsers"
+    [loading]="isTableLoading"
+    showLoader="false"
+    selectionMode="single"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th pFrozenColumn>Name</th>
+        <th>Mobile</th>
+        <th>Email</th>
+        <th>Profession</th>
+        <th>User type</th>
+        <th>Joined date</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-user>
+      <tr class="cursor-pointer" (click)="onClickUserRow(user.uid)">
+        <td pFrozenColumn>{{ user.username | titlecase }}</td>
+        <td>{{ user.primaryMobile ?? "-" }}</td>
+        <td>{{ user.primaryEmail ?? "-" }}</td>
+        <td>{{ user.profession }}</td>
+        @if(user.isPro){
+        <td>
+          <p-tag severity="warning" value="Pro" />
+        </td>
+        }@else {
+        <td>
+          <p-tag severity="info" value="Free" />
+        </td>
+        }
+        <td>
+          {{ user._id | general : "dateFromObjectId" | date : "dd/MM/yyyy" }}
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="loadingbody">
+      <tr
+        *ngFor="
+          let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+        "
+      >
+        <td><p-skeleton /></td>
+        <td><p-skeleton /></td>
+        <td><p-skeleton /></td>
+        <td><p-skeleton /></td>
+        <td><p-skeleton /></td>
+        <td><p-skeleton /></td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="8" style="text-align: center; padding: 60px 0">
+          <img
+            src="illustrations/no_data.svg"
+            alt="Empty table"
+            height="100"
+            width="100"
+          />
+          <p class="semi-bold mt-1">No users</p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+  <p-paginator
+    (onPageChange)="onPageChange($event)"
+    [rows]="tablePaginationCount"
+    [first]="tablePaginationFirst"
+    [totalRecords]="totalMatchingUsers"
+    alwaysShow="false"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
+  />
+</div>
